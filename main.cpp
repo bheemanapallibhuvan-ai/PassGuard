@@ -8,20 +8,24 @@ using namespace std;
 
 int main()
 {
+    // Variable declarations
     int len;
     int var;
     int iscommon = 0;
     int upper = 0, digit = 0, punct = 0, low = 0;
     string pass;
 
+    // Display PassGuard header
     cout << "PassGuard" << endl;
     cout << "Password Strength Analyser" << endl;
     cout << "--------------------------------" << endl;
     cout << endl;
 
+    // Get password input from the user
     cout << "Enter password: ";
     getline(cin, pass);
 
+    // Convert password to lowercase for case-insensitive comparison
     string normalizedpass = pass;
 
     for (int i = 0; i < normalizedpass.length(); i++)
@@ -29,6 +33,7 @@ int main()
         normalizedpass[i] = tolower(static_cast<unsigned char>(normalizedpass[i]));
     }
 
+    // Calculate and display password length
     len = pass.length();
 
     cout << endl;
@@ -36,6 +41,7 @@ int main()
     cout << "-----------------" << endl;
     cout << "Password Length: " << len << " characters" << endl;
 
+    // Check password length requirements
     var = 8 - len;
 
     if (len > 50)
@@ -55,7 +61,7 @@ int main()
         return 0;
     }
 
-    // Check for commonly used passwords
+    // Check whether the password is commonly used
     ifstream file("common_passwords.txt");
     string word;
 
@@ -81,7 +87,7 @@ int main()
 
     file.close();
 
-    // Character checks
+    // Check for uppercase, lowercase, digits and special characters
     for (int i = 0; i < len; i++)
     {
         if (isupper(static_cast<unsigned char>(pass[i])))
@@ -102,7 +108,7 @@ int main()
         }
     }
 
-    // Strength evaluation
+    // Evaluate password strength
     if (punct > 0 && upper > 0 && digit > 0 && low > 0 && iscommon == 0)
     {
         cout << "Strength: GOOD" << endl;
@@ -112,6 +118,7 @@ int main()
         cout << "Strength: WEAK" << endl;
         cout << endl;
 
+        // Display detected issues
         cout << "Issues Detected" << endl;
         cout << "---------------" << endl;
 
@@ -140,6 +147,7 @@ int main()
             cout << "- Commonly used password" << endl;
         }
 
+        // Display recommendations based on detected issues
         cout << endl;
         cout << "Recommendations" << endl;
         cout << "---------------" << endl;
