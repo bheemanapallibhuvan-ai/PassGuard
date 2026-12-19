@@ -1,7 +1,7 @@
 # PassGuard 🔐
 ### Password Strength Analyser
 
-PassGuard is a beginner-level C++ project that analyses a password based on its length, character variety and whether it appears in a list of commonly used passwords.
+PassGuard is a beginner-level C++ project developed as part of my cybersecurity learning journey. It analyses passwords based on their length, character variety and whether they appear in a list of commonly used passwords.
 
 ## Features
 
