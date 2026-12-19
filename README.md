@@ -95,4 +95,4 @@ PassGuard is an educational project designed to demonstrate basic C++ programmin
 
 ## Author
 
-Developed by **Bhuvan** as a personal C++ learning project.
+Developed and coded by **Bhuvan** as a personal C++ project.
