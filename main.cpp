@@ -21,19 +21,19 @@ int main()
     cout << "--------------------------------" << endl;
     cout << endl;
 
-    // Get password input from the user
+    // Get password input
     cout << "Enter password: ";
     getline(cin, pass);
 
-    // Convert password to lowercase for case-insensitive comparison
+    // Convert password to lowercase for comparison
     string normalizedpass = pass;
 
     for (int i = 0; i < normalizedpass.length(); i++)
     {
-        normalizedpass[i] = tolower(static_cast<unsigned char>(normalizedpass[i]));
+        normalizedpass[i] = tolower(normalizedpass[i]);
     }
 
-    // Calculate and display password length
+    // Calculate password length
     len = pass.length();
 
     cout << endl;
@@ -41,68 +41,69 @@ int main()
     cout << "-----------------" << endl;
     cout << "Password Length: " << len << " characters" << endl;
 
-    // Check password length requirements
     var = 8 - len;
 
+    // Check password length requirements
     if (len > 50)
     {
         cout << "Strength: INVALID" << endl;
-        cout << "Password is too lengthy." << endl;
-        cout << "Recommendation: Reduce the password length." << endl;
+        cout << "Password is too lengthy" << endl;
         return 0;
     }
     else if (len < 8)
     {
         cout << "Strength: INVALID" << endl;
-        cout << "Minimum Length: 8" << endl;
+        cout << "Minimum Length : 8" << endl;
         cout << "Recommendation: Increase your password length by "
              << var << " characters to meet the minimum requirement of 8."
              << endl;
         return 0;
     }
 
-    // Check whether the password is commonly used
+    // Check commonly used passwords
     ifstream file("common_passwords.txt");
     string word;
 
     if (!file.is_open())
     {
-        cout << "Unable to open common_passwords.txt!" << endl;
+        cout << "Unable to open file!" << endl;
         return 1;
     }
-
-    while (file >> word)
+    else
     {
-        for (int i = 0; i < word.length(); i++)
+        while (file >> word)
         {
-            word[i] = tolower(static_cast<unsigned char>(word[i]));
-        }
+            for (int i = 0; i < word.length(); i++)
+            {
+                word[i] = tolower(word[i]);
+            }
 
-        if (normalizedpass == word)
-        {
-            iscommon = 1;
-            break;
+            if (normalizedpass == word)
+            {
+                iscommon = 1;
+                break;
+            }
         }
     }
 
     file.close();
 
-    // Check for uppercase, lowercase, digits and special characters
+    // Check character requirements
     for (int i = 0; i < len; i++)
     {
-        if (isupper(static_cast<unsigned char>(pass[i])))
+        if (isupper(pass[i]))
         {
             upper++;
         }
-        else if (isdigit(static_cast<unsigned char>(pass[i])))
+        else if (isdigit(pass[i]))
         {
             digit++;
         }
-        else if (ispunct(static_cast<unsigned char>(pass[i])))
+        else if (ispunct(pass[i]))
         {
             punct++;
         }
-        else if (islower(static_cast<unsigned char>(pass[i])))
+        else if (islower(pass[i]))
         {
             low++;
         }
@@ -147,7 +148,7 @@ int main()
             cout << "- Commonly used password" << endl;
         }
 
-        // Display recommendations based on detected issues
+        // Display recommendations
         cout << endl;
         cout << "Recommendations" << endl;
         cout << "---------------" << endl;
